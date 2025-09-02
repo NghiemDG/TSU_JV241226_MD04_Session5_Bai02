@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -15,6 +16,7 @@ public class Student {
     private int id;
     private String studentName;
     private String email;
+    @DateTimeFormat(pattern="yyyy-MM-dd")
     private LocalDate birthday;
-    private float avgMark;
+    private Float avgMark;
 }

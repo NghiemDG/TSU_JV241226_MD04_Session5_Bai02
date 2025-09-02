@@ -34,8 +34,31 @@ public class StudentRepository {
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            Database.closeConnection(conn,cstmt);
+            Database.closeConnection(conn, cstmt);
         }
         return students;
+    }
+
+    public void save(Student student) {
+        Connection conn = null;
+        CallableStatement cstmt = null;
+        try {
+            conn = Database.getConnection();
+            if (student.getId() != 0) {
+                cstmt = conn.prepareCall("{call updateStudent(?,?,?,?,?)}");
+                cstmt.setInt(5, student.getId());
+            } else {
+                cstmt = conn.prepareCall("{call addStudent(?,?,?,?)}");
+            }
+            cstmt.setString(1, student.getStudentName());
+            cstmt.setString(2, student.getEmail());
+            cstmt.setString(3, student.getBirthday().toString());
+            cstmt.setFloat(4, student.getAvgMark());
+            cstmt.executeUpdate();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            Database.closeConnection(conn, cstmt);
+        }
     }
 }

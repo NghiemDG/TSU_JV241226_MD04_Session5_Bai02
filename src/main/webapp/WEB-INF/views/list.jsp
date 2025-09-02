@@ -60,7 +60,7 @@
     </div>
 
     <div class="add-section">
-        <button class="add-btn">Thêm Sinh Viên</button>
+        <a href="/students/add"  class="add-btn">Thêm Sinh Viên</a>
     </div>
 </div>
 
